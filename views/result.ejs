@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Quiz</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <%- include('partials/_navbar') %>
+
+    <div class="container my-5">
+      <div class="card">
+        <div class="card-header bg-success text-white text-center">
+          <h3>Hasil Quiz Anda</h3>
+          <h1 class="display-4"><%= score %></h1>
+          <p class="mb-0">dari <%= total * 10 %> poin</p>
+        </div>
+
+        <div class="card-body">
+          <h5 class="mb-3">Detail Jawaban</h5>
+
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th>Pertanyaan</th>
+                  <th>Jawaban Anda</th>
+                  <th>Jawaban Benar</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% details.forEach((d, index) => { %>
+                <tr>
+                  <td><%= index + 1 %></td>
+                  <td><%= d.question %></td>
+                  <td><%= d.studentAnswer %></td>
+                  <td class="fw-bold"><%= d.correctAnswer %></td>
+                  <td class="text-center">
+                    <% if (d.isCorrect) { %>
+                    <span class="badge bg-success">Benar</span>
+                    <% } else { %>
+                    <span class="badge bg-danger">Salah</span>
+                    <% } %>
+                  </td>
+                </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="/student/<%= userId %>" class="btn btn-primary"
+              >Kembali ke Home</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
